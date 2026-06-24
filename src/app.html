@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UI Drift Stress Test</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="panel" aria-labelledby="form-title">
+        <div>
+          <p class="eyebrow">Controlled local interface</p>
+          <h1 id="form-title">Contact Form</h1>
+        </div>
+
+        <form id="contact-form">
+          <label for="name-input">Name</label>
+          <input id="name-input" name="name" type="text" autocomplete="name" required />
+
+          <label for="email-input">Email</label>
+          <input id="email-input" name="email" type="email" autocomplete="email" required />
+
+          <div id="button-slot"></div>
+        </form>
+
+        <p id="success-message" role="status" aria-live="polite" hidden>Submission successful.</p>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

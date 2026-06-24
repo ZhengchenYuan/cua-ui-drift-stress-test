@@ -1,0 +1,16 @@
+condition,strategy,task_success,steps,fallback_triggered,failure_reason
+normal,structural_only,true,4,false,
+normal,text_based,true,4,false,
+normal,hybrid_fallback,true,4,false,
+position_drift,structural_only,true,4,false,
+position_drift,text_based,true,4,false,
+position_drift,hybrid_fallback,true,4,false,
+selector_drift,structural_only,false,2,false,selector_not_found
+selector_drift,text_based,true,4,false,
+selector_drift,hybrid_fallback,true,5,true,
+label_drift,structural_only,true,4,false,
+label_drift,text_based,false,2,false,text_locator_not_found
+label_drift,hybrid_fallback,true,4,false,
+popup_obstruction,structural_only,false,3,false,popup_blocked_click
+popup_obstruction,text_based,false,3,false,popup_blocked_click
+popup_obstruction,hybrid_fallback,true,6,true,

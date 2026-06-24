@@ -1,0 +1,19 @@
+{
+  "name": "cua-ui-drift-stress-test",
+  "version": "1.0.0",
+  "description": "A lightweight UI drift stress test for resilient computer-use agent strategies.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/server.ts",
+    "test": "playwright test",
+    "summarize": "tsx scripts/summarize-results.ts",
+    "experiment": "npm run test && npm run summarize"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.45.0",
+    "@types/node": "^20.14.10",
+    "tsx": "^4.16.2",
+    "typescript": "^5.5.3"
+  }
+}
