@@ -15,6 +15,39 @@ document.body.dataset.condition = condition;
 const form = document.querySelector('#contact-form');
 const buttonSlot = document.querySelector('#button-slot');
 const successMessage = document.querySelector('#success-message');
+const conditionInfo = {
+  normal: {
+    visibleChange: 'none',
+    hiddenChange: 'none',
+    expectedBehavior: 'all strategies should succeed'
+  },
+  position_drift: {
+    visibleChange: 'button position moves',
+    hiddenChange: 'none',
+    expectedBehavior: 'structural selector remains stable'
+  },
+  selector_drift: {
+    visibleChange: 'none',
+    hiddenChange: 'button id changes from submit-button to send-button',
+    expectedBehavior: 'structural_only fails; text_based and hybrid_fallback succeed'
+  },
+  label_drift: {
+    visibleChange: 'button label changes from Submit to Send',
+    hiddenChange: 'button id remains stable',
+    expectedBehavior: 'text_based fails if it only looks for Submit; structural_only and hybrid_fallback succeed'
+  },
+  popup_obstruction: {
+    visibleChange: 'popup blocks the form',
+    hiddenChange: 'none',
+    expectedBehavior: 'structural_only and text_based fail; hybrid_fallback closes popup and retries'
+  }
+};
+
+const info = conditionInfo[condition];
+document.querySelector('#info-condition').textContent = condition;
+document.querySelector('#info-visible-change').textContent = info.visibleChange;
+document.querySelector('#info-hidden-change').textContent = info.hiddenChange;
+document.querySelector('#info-expected-behavior').textContent = info.expectedBehavior;
 
 const button = document.createElement('button');
 button.type = 'submit';

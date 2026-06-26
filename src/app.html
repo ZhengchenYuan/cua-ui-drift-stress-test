@@ -26,6 +26,29 @@
 
         <p id="success-message" role="status" aria-live="polite" hidden>Submission successful.</p>
       </section>
+
+      <aside class="condition-panel" aria-labelledby="condition-title">
+        <p class="eyebrow">Condition Info</p>
+        <h2 id="condition-title">Current Drift Condition</h2>
+        <dl>
+          <div>
+            <dt>Condition</dt>
+            <dd id="info-condition"></dd>
+          </div>
+          <div>
+            <dt>Visible change</dt>
+            <dd id="info-visible-change"></dd>
+          </div>
+          <div>
+            <dt>Hidden structural change</dt>
+            <dd id="info-hidden-change"></dd>
+          </div>
+          <div>
+            <dt>Expected behavior</dt>
+            <dd id="info-expected-behavior"></dd>
+          </div>
+        </dl>
+      </aside>
     </main>
 
     <script src="/app.js"></script>

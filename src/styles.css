@@ -17,12 +17,16 @@ body {
 .shell {
   min-height: 100vh;
   display: grid;
-  place-items: center;
+  grid-template-columns: minmax(320px, 460px) minmax(280px, 380px);
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
   padding: 32px;
 }
 
-.panel {
-  width: min(100%, 460px);
+.panel,
+.condition-panel {
+  width: 100%;
   padding: 28px;
   border: 1px solid #cfd9df;
   border-radius: 8px;
@@ -43,6 +47,32 @@ h1 {
   margin: 0 0 24px;
   font-size: 1.9rem;
   line-height: 1.2;
+}
+
+h2 {
+  margin: 0 0 20px;
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+dl {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+}
+
+dt {
+  margin-bottom: 4px;
+  color: #566775;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+dd {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.4;
 }
 
 form {
@@ -137,4 +167,11 @@ input {
   font: inherit;
   font-weight: 700;
   cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .shell {
+    grid-template-columns: minmax(0, 460px);
+    align-content: center;
+  }
 }
