@@ -6,9 +6,13 @@
   "type": "module",
   "scripts": {
     "start": "tsx src/server.ts",
-    "test": "playwright test",
+    "test": "npm run test:v1",
+    "test:v1": "playwright test tests/ui-drift.spec.ts",
+    "test:v2": "playwright test tests/ui-drift-v2.spec.ts",
     "summarize": "tsx scripts/summarize-results.ts",
-    "experiment": "npm run test && npm run summarize"
+    "summarize:v2": "tsx scripts/summarize-v2-results.ts",
+    "experiment": "npm run test:v1 && npm run summarize",
+    "experiment:v2": "npm run test:v2 && npm run summarize:v2"
   },
   "devDependencies": {
     "@playwright/test": "^1.45.0",

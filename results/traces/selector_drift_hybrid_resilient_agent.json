@@ -1,0 +1,122 @@
+[
+  {
+    "step": 1,
+    "action": "fallback",
+    "target": "#name-input -> labels",
+    "status": "fallback",
+    "detail": "Name"
+  },
+  {
+    "step": 2,
+    "action": "fill",
+    "target": "label:Name",
+    "status": "ok"
+  },
+  {
+    "step": 3,
+    "action": "fallback",
+    "target": "#email-input -> labels",
+    "status": "fallback",
+    "detail": "Email / Contact Email"
+  },
+  {
+    "step": 4,
+    "action": "fill",
+    "target": "label:Email",
+    "status": "ok"
+  },
+  {
+    "step": 5,
+    "action": "fallback",
+    "target": "#role-select -> labels",
+    "status": "fallback",
+    "detail": "Role"
+  },
+  {
+    "step": 6,
+    "action": "select",
+    "target": "label:Role",
+    "status": "ok"
+  },
+  {
+    "step": 7,
+    "action": "fallback",
+    "target": "#newsletter-checkbox -> labels",
+    "status": "fallback",
+    "detail": "Newsletter / Updates"
+  },
+  {
+    "step": 8,
+    "action": "check",
+    "target": "label:Newsletter",
+    "status": "ok"
+  },
+  {
+    "step": 9,
+    "action": "fallback",
+    "target": "#notify-email -> labels",
+    "status": "fallback",
+    "detail": "Email"
+  },
+  {
+    "step": 10,
+    "action": "check",
+    "target": "radio:Email",
+    "status": "ok"
+  },
+  {
+    "step": 11,
+    "action": "fallback",
+    "target": "#submit-button-v2 -> button labels",
+    "status": "fallback",
+    "detail": "Submit / Create Account"
+  },
+  {
+    "step": 12,
+    "action": "click",
+    "target": "submit action",
+    "status": "ok"
+  },
+  {
+    "step": 13,
+    "action": "verify",
+    "target": "name",
+    "status": "verify",
+    "detail": "ok"
+  },
+  {
+    "step": 14,
+    "action": "verify",
+    "target": "email",
+    "status": "verify",
+    "detail": "ok"
+  },
+  {
+    "step": 15,
+    "action": "verify",
+    "target": "role",
+    "status": "verify",
+    "detail": "ok"
+  },
+  {
+    "step": 16,
+    "action": "verify",
+    "target": "newsletter",
+    "status": "verify",
+    "detail": "ok"
+  },
+  {
+    "step": 17,
+    "action": "verify",
+    "target": "notification_email",
+    "status": "verify",
+    "detail": "ok"
+  },
+  {
+    "step": 18,
+    "action": "verify",
+    "target": "success_message",
+    "status": "verify",
+    "detail": "ok"
+  }
+]

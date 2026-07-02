@@ -1,0 +1,8 @@
+[
+  {
+    "step": 1,
+    "action": "fill",
+    "target": "#name-input",
+    "status": "failed"
+  }
+]

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UI Drift Stress Test V2</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell v2-shell">
+      <section class="panel v2-panel" aria-labelledby="registration-title">
+        <div>
+          <p class="eyebrow">Mini browser-agent loop</p>
+          <h1 id="registration-title">Registration Preferences</h1>
+        </div>
+
+        <form id="registration-form">
+          <div class="field-block" data-section="identity">
+            <label data-label-for="name" for="name-input">Name</label>
+            <input id="name-input" name="name" type="text" autocomplete="name" required />
+
+            <label data-label-for="email" for="email-input">Email</label>
+            <input id="email-input" name="email" type="email" autocomplete="email" required />
+          </div>
+
+          <div class="field-block" data-section="preferences">
+            <label data-label-for="role" for="role-select">Role</label>
+            <select id="role-select" name="role" required>
+              <option value="">Choose a role</option>
+              <option value="student">Student</option>
+              <option value="researcher">Researcher</option>
+              <option value="engineer">Engineer</option>
+            </select>
+
+            <label class="checkbox-row" data-label-for="newsletter" for="newsletter-checkbox">
+              <input id="newsletter-checkbox" name="newsletter" type="checkbox" />
+              <span>Newsletter</span>
+            </label>
+          </div>
+
+          <fieldset id="notification-fieldset" class="field-block">
+            <legend>Notification</legend>
+            <label class="radio-row" for="notify-email">
+              <input id="notify-email" name="notification" type="radio" value="email" />
+              <span>Email</span>
+            </label>
+            <label class="radio-row" for="notify-sms">
+              <input id="notify-sms" name="notification" type="radio" value="sms" />
+              <span>SMS</span>
+            </label>
+          </fieldset>
+
+          <div id="secondary-action-slot"></div>
+          <div id="button-slot-v2"></div>
+        </form>
+
+        <p id="success-message-v2" role="status" aria-live="polite" hidden>Registration complete.</p>
+      </section>
+
+      <aside class="condition-panel" aria-labelledby="condition-title">
+        <p class="eyebrow">V2 Condition Info</p>
+        <h2 id="condition-title">Current Stressor</h2>
+        <dl>
+          <div>
+            <dt>Condition</dt>
+            <dd id="v2-info-condition"></dd>
+          </div>
+          <div>
+            <dt>Visible change</dt>
+            <dd id="v2-info-visible-change"></dd>
+          </div>
+          <div>
+            <dt>Hidden structural change</dt>
+            <dd id="v2-info-hidden-change"></dd>
+          </div>
+          <div>
+            <dt>Expected behavior</dt>
+            <dd id="v2-info-expected-behavior"></dd>
+          </div>
+        </dl>
+      </aside>
+    </main>
+
+    <script src="/v2.js"></script>
+  </body>
+</html>

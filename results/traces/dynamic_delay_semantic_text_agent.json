@@ -1,0 +1,80 @@
+[
+  {
+    "step": 1,
+    "action": "fill",
+    "target": "label:Name",
+    "status": "ok"
+  },
+  {
+    "step": 2,
+    "action": "fill",
+    "target": "textbox:Email",
+    "status": "ok"
+  },
+  {
+    "step": 3,
+    "action": "select",
+    "target": "label:Role",
+    "status": "ok"
+  },
+  {
+    "step": 4,
+    "action": "check",
+    "target": "label:Newsletter",
+    "status": "ok"
+  },
+  {
+    "step": 5,
+    "action": "check",
+    "target": "radio:Email",
+    "status": "ok"
+  },
+  {
+    "step": 6,
+    "action": "click",
+    "target": "unique visible action",
+    "status": "ok"
+  },
+  {
+    "step": 7,
+    "action": "verify",
+    "target": "name",
+    "status": "verify",
+    "detail": "ok"
+  },
+  {
+    "step": 8,
+    "action": "verify",
+    "target": "email",
+    "status": "verify",
+    "detail": "ok"
+  },
+  {
+    "step": 9,
+    "action": "verify",
+    "target": "role",
+    "status": "verify",
+    "detail": "ok"
+  },
+  {
+    "step": 10,
+    "action": "verify",
+    "target": "newsletter",
+    "status": "verify",
+    "detail": "ok"
+  },
+  {
+    "step": 11,
+    "action": "verify",
+    "target": "notification_email",
+    "status": "verify",
+    "detail": "ok"
+  },
+  {
+    "step": 12,
+    "action": "verify",
+    "target": "success_message",
+    "status": "verify",
+    "detail": "ok"
+  }
+]

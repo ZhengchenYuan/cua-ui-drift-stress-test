@@ -1,0 +1,26 @@
+[
+  {
+    "step": 1,
+    "action": "fill",
+    "target": "label:Name",
+    "status": "ok"
+  },
+  {
+    "step": 2,
+    "action": "fill",
+    "target": "textbox:Email",
+    "status": "ok"
+  },
+  {
+    "step": 3,
+    "action": "select",
+    "target": "label:Role",
+    "status": "ok"
+  },
+  {
+    "step": 4,
+    "action": "check",
+    "target": "label:Newsletter",
+    "status": "failed"
+  }
+]

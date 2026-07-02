@@ -1,0 +1,26 @@
+[
+  {
+    "step": 1,
+    "action": "fill",
+    "target": "#name-input",
+    "status": "ok"
+  },
+  {
+    "step": 2,
+    "action": "fill",
+    "target": "#email-input",
+    "status": "ok"
+  },
+  {
+    "step": 3,
+    "action": "select",
+    "target": "#role-select",
+    "status": "ok"
+  },
+  {
+    "step": 4,
+    "action": "check",
+    "target": "#newsletter-checkbox",
+    "status": "failed"
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "step": 1,
+    "action": "fill",
+    "target": "label:Name",
+    "status": "ok"
+  },
+  {
+    "step": 2,
+    "action": "fill",
+    "target": "textbox:Email",
+    "status": "failed"
+  }
+]
