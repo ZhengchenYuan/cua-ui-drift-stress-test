@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UI Drift Stress Test V3</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell v3-shell">
+      <section class="panel v3-panel" aria-labelledby="affordance-title">
+        <div>
+          <p class="eyebrow">Pattern 1 perception validation</p>
+          <h1 id="affordance-title">Hybrid Affordance Integration</h1>
+        </div>
+
+        <div id="v3-stage" class="v3-stage" aria-label="Controlled affordance scene"></div>
+      </section>
+
+      <aside class="condition-panel" aria-labelledby="condition-title">
+        <p class="eyebrow">V3 Condition Info</p>
+        <h2 id="condition-title">Current Perception Stressor</h2>
+        <dl>
+          <div>
+            <dt>Condition</dt>
+            <dd id="v3-info-condition"></dd>
+          </div>
+          <div>
+            <dt>Visual signal</dt>
+            <dd id="v3-info-visual"></dd>
+          </div>
+          <div>
+            <dt>Text/DOM signal</dt>
+            <dd id="v3-info-structure"></dd>
+          </div>
+          <div>
+            <dt>Expected arbiter behavior</dt>
+            <dd id="v3-info-expected"></dd>
+          </div>
+        </dl>
+      </aside>
+    </main>
+
+    <script src="/v3.js"></script>
+  </body>
+</html>

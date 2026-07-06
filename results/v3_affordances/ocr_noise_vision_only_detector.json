@@ -1,0 +1,23 @@
+[
+  {
+    "element_id": "ocr-noisy-submit",
+    "role": "button",
+    "visual_label": "Submit",
+    "ocr_label": "",
+    "dom_label": "",
+    "visual_box": {
+      "x": 222,
+      "y": 364,
+      "width": 168,
+      "height": 48
+    },
+    "dom_box": null,
+    "bbox_iou": 0,
+    "confidence": 0.76,
+    "uncertain": false,
+    "conflict_reason": "",
+    "decision": "execute",
+    "ground_truth_actionable": true,
+    "correct_decision": true
+  }
+]

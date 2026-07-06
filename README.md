@@ -16,8 +16,9 @@ The experiment connects to the seminar topic "Hierarchical Hybrid Architectures 
 
 - V1 is a controlled UI drift strategy test. It uses a tiny contact form and one-shot deterministic strategies to show how structural, text-based, and hybrid fallbacks behave under simple drift.
 - V2 is a mini browser-agent loop stress test. It uses a richer registration/preferences form, deterministic observe-act-verify policies, per-step traces, fallbacks, recoveries, and verification counts.
+- V3 is a Pattern 1 Hybrid Affordance Integration validation. It does not execute a browser task; it validates perception-level fusion before execution by comparing vision-like detections, OCR-like text, and DOM/accessibility data.
 
-Both versions are local and reproducible. Neither version uses external websites, API keys, GPUs, LLM calls, or model training.
+All versions are local and reproducible. None uses external websites, API keys, GPUs, LLM calls, or model training.
 
 ## V1 Experiment Design
 
@@ -114,6 +115,39 @@ V2 writes:
 - `results/traces/*.json`
 - `results/screenshots/*.png` for failures or recoveries
 
+## V3 Hybrid Affordance Integration Validation
+
+The V3 page is available at:
+
+```text
+http://localhost:3000/v3?condition=normal
+```
+
+V3 validates perception fusion before execution. It is based on Pattern 1: Hybrid Affordance Integration and aligns its output with a Page Affordance Model: a compact, task-relevant representation of candidate UI affordances distilled from visual, OCR-like, and structural DOM data.
+
+V3 supports these controlled perception stress conditions:
+
+- `normal`: Visual, OCR-like, and DOM/accessibility labels agree.
+- `visual_text_conflict`: A button-like visual says `Submit`, but OCR-like text and DOM label indicate a destructive `Delete` action.
+- `dom_label_conflict`: Visual and OCR-like text say `Submit`, while the DOM/accessibility label is stale.
+- `false_visual_button`: A badge looks like a `Submit` button but has no actionable DOM affordance.
+- `hidden_dom_button`: A stale hidden DOM button still advertises `Submit` without a visible target.
+- `misaligned_box`: Labels agree, but visual and DOM boxes have low IoU.
+- `ocr_noise`: Visual and DOM labels agree, but OCR-like text is noisy.
+
+V3 implements three deterministic perception detectors/arbiters:
+
+- `vision_only_detector`: Uses only lightweight visual-like detections and may over-trust button-like shapes.
+- `structural_only_detector`: Uses only DOM/accessibility-style data and may over-trust hidden or stale elements.
+- `hybrid_affordance_arbiter`: Fuses visual-like detections, OCR-like text, and DOM/accessibility data. It aligns candidates by bounding-box IoU, compares labels across modalities, assigns confidence, marks conflicts as uncertain, and chooses `verify_or_escalate` instead of blind execution when modalities disagree.
+
+V3 writes:
+
+- `results/v3_affordance_results.csv`
+- `results/v3_affordance_summary.md`
+- `results/v3_affordances/*.json`
+- `results/v3_screenshots/*.png`
+
 ## Setup
 
 Install dependencies:
@@ -146,14 +180,24 @@ npm run experiment:v2
 
 This writes `results/v2_results.csv`, `results/v2_summary.md`, JSON traces, and screenshots for failures or recovery cases.
 
+Run the V3 perception-fusion validation:
+
+```bash
+npm run experiment:v3
+```
+
+This writes Page Affordance Model JSON files, `results/v3_affordance_results.csv`, `results/v3_affordance_summary.md`, and representative screenshots.
+
 You can also run the pieces separately:
 
 ```bash
 npm run start
 npm run test:v1
 npm run test:v2
+npm run test:v3
 npm run summarize
 npm run summarize:v2
+npm run summarize:v3
 ```
 
 ## Interpreting Results
@@ -170,6 +214,12 @@ Expected V2 qualitative behavior:
 - `semantic_text_agent` should handle selector drift, but fail when labels change, when an overlay blocks the action, or when visible actions become ambiguous.
 - `hybrid_resilient_agent` should be the most robust because it combines structural attempts, semantic fallbacks, synonym handling, popup recovery, retries, and state verification.
 
+Expected V3 qualitative behavior:
+
+- `vision_only_detector` should be vulnerable to false visual buttons and visual/text conflicts.
+- `structural_only_detector` should be vulnerable to hidden or stale DOM actions.
+- `hybrid_affordance_arbiter` should reduce unsafe execution by lowering confidence and setting `uncertain=true` under label, visibility, and box-alignment conflicts. Under uncertainty, its decision should be `verify_or_escalate`, not `execute`.
+
 ## Limitations
 
-This is a controlled proof-of-concept, not a general benchmark. It uses small local forms, one run per condition and strategy, and hand-written deterministic policies. It does not model perception, learning, long-horizon planning, realistic web application complexity, or LLM-based reasoning. Its purpose is to make a specific resilience pattern easy to reproduce locally.
+This is a controlled proof-of-concept, not a general benchmark. It uses small local forms and synthetic perception stressors, one run per condition and strategy, and hand-written deterministic policies. It does not model learning, long-horizon planning, realistic web application complexity, or LLM-based reasoning. Its purpose is to make specific resilience and perception-fusion patterns easy to reproduce locally.

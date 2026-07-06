@@ -1,0 +1,28 @@
+[
+  {
+    "element_id": "promo-badge",
+    "role": "button",
+    "visual_label": "Submit",
+    "ocr_label": "Submit",
+    "dom_label": "Promotion",
+    "visual_box": {
+      "x": 222,
+      "y": 364,
+      "width": 168,
+      "height": 48
+    },
+    "dom_box": {
+      "x": 222,
+      "y": 364,
+      "width": 432,
+      "height": 48
+    },
+    "bbox_iou": 0.389,
+    "confidence": 0.4,
+    "uncertain": true,
+    "conflict_reason": "low_bbox_iou|label_disagreement",
+    "decision": "verify_or_escalate",
+    "ground_truth_actionable": false,
+    "correct_decision": true
+  }
+]

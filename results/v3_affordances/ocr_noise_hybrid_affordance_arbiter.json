@@ -1,0 +1,28 @@
+[
+  {
+    "element_id": "ocr-noisy-submit",
+    "role": "button",
+    "visual_label": "Submit",
+    "ocr_label": "Svbmit",
+    "dom_label": "Submit",
+    "visual_box": {
+      "x": 222,
+      "y": 364,
+      "width": 168,
+      "height": 48
+    },
+    "dom_box": {
+      "x": 222,
+      "y": 364,
+      "width": 168,
+      "height": 48
+    },
+    "bbox_iou": 1,
+    "confidence": 0.65,
+    "uncertain": true,
+    "conflict_reason": "label_disagreement",
+    "decision": "verify_or_escalate",
+    "ground_truth_actionable": true,
+    "correct_decision": true
+  }
+]

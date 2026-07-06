@@ -1,0 +1,23 @@
+[
+  {
+    "element_id": "promo-badge",
+    "role": "note",
+    "visual_label": "",
+    "ocr_label": "",
+    "dom_label": "Promotion",
+    "visual_box": null,
+    "dom_box": {
+      "x": 222,
+      "y": 364,
+      "width": 432,
+      "height": 48
+    },
+    "bbox_iou": 0,
+    "confidence": 0.45,
+    "uncertain": false,
+    "conflict_reason": "",
+    "decision": "ignore",
+    "ground_truth_actionable": false,
+    "correct_decision": true
+  }
+]

@@ -237,6 +237,82 @@ legend {
   cursor: pointer;
 }
 
+.v3-shell {
+  grid-template-columns: minmax(360px, 540px) minmax(280px, 380px);
+}
+
+.v3-stage {
+  position: relative;
+  min-height: 260px;
+  display: grid;
+  align-content: center;
+  gap: 18px;
+  padding: 24px;
+  border: 1px solid #c9d6dc;
+  border-radius: 8px;
+  background: #eef4f5;
+}
+
+.v3-item {
+  position: relative;
+  min-height: 76px;
+}
+
+.v3-dom-target {
+  min-width: 168px;
+  min-height: 48px;
+  border: 2px dashed #6e7f8c;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #40515e;
+  font: inherit;
+  font-weight: 800;
+}
+
+.v3-visual-button,
+.v3-false-badge,
+.v3-visual-note {
+  position: absolute;
+  left: 0;
+  top: 0;
+  min-width: 168px;
+  min-height: 48px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 6px;
+  background: #186f65;
+  color: #ffffff;
+  font-weight: 800;
+  box-shadow: 0 10px 24px rgb(24 111 101 / 22%);
+}
+
+.v3-visual-button.v3-danger {
+  background: #9d2f3b;
+  box-shadow: 0 10px 24px rgb(157 47 59 / 22%);
+}
+
+.v3-false-badge {
+  border-radius: 999px;
+  background: #d2a11d;
+  color: #17212b;
+}
+
+.v3-visual-note {
+  border: 1px solid #b8c5cc;
+  background: #ffffff;
+  color: #566775;
+  box-shadow: none;
+}
+
+.v3-hidden-dom {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 @media (max-width: 900px) {
   .shell {
     grid-template-columns: minmax(0, 460px);

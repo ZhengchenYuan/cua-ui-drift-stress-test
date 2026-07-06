@@ -14,7 +14,14 @@ const contentTypes: Record<string, string> = {
 
 const server = createServer(async (req, res) => {
   const requestUrl = new URL(req.url ?? '/', `http://${req.headers.host ?? '127.0.0.1'}`);
-  const pathname = requestUrl.pathname === '/' ? '/app.html' : requestUrl.pathname === '/v2' ? '/v2.html' : requestUrl.pathname;
+  const pathname =
+    requestUrl.pathname === '/'
+      ? '/app.html'
+      : requestUrl.pathname === '/v2'
+        ? '/v2.html'
+        : requestUrl.pathname === '/v3'
+          ? '/v3.html'
+          : requestUrl.pathname;
   const filePath = join(root, pathname);
 
   if (!filePath.startsWith(root)) {

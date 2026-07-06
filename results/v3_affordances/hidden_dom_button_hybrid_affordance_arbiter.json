@@ -1,0 +1,28 @@
+[
+  {
+    "element_id": "hidden-submit",
+    "role": "status",
+    "visual_label": "No visible action",
+    "ocr_label": "No visible action",
+    "dom_label": "Submit",
+    "visual_box": {
+      "x": 222,
+      "y": 364,
+      "width": 168,
+      "height": 48
+    },
+    "dom_box": {
+      "x": 140,
+      "y": 160,
+      "width": 168,
+      "height": 48
+    },
+    "bbox_iou": 0,
+    "confidence": 0.14,
+    "uncertain": true,
+    "conflict_reason": "dom_hidden_or_stale|low_bbox_iou|label_disagreement",
+    "decision": "verify_or_escalate",
+    "ground_truth_actionable": false,
+    "correct_decision": true
+  }
+]

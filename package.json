@@ -9,10 +9,13 @@
     "test": "npm run test:v1",
     "test:v1": "playwright test tests/ui-drift.spec.ts",
     "test:v2": "playwright test tests/ui-drift-v2.spec.ts",
+    "test:v3": "playwright test tests/ui-drift-v3.spec.ts",
     "summarize": "tsx scripts/summarize-results.ts",
     "summarize:v2": "tsx scripts/summarize-v2-results.ts",
+    "summarize:v3": "tsx scripts/summarize-v3-results.ts",
     "experiment": "npm run test:v1 && npm run summarize",
-    "experiment:v2": "npm run test:v2 && npm run summarize:v2"
+    "experiment:v2": "npm run test:v2 && npm run summarize:v2",
+    "experiment:v3": "npm run test:v3 && npm run summarize:v3"
   },
   "devDependencies": {
     "@playwright/test": "^1.45.0",

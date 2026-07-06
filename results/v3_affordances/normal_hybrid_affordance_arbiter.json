@@ -1,0 +1,28 @@
+[
+  {
+    "element_id": "primary-submit",
+    "role": "button",
+    "visual_label": "Submit",
+    "ocr_label": "Submit",
+    "dom_label": "Submit",
+    "visual_box": {
+      "x": 222,
+      "y": 364,
+      "width": 168,
+      "height": 48
+    },
+    "dom_box": {
+      "x": 222,
+      "y": 364,
+      "width": 168,
+      "height": 48
+    },
+    "bbox_iou": 1,
+    "confidence": 0.95,
+    "uncertain": false,
+    "conflict_reason": "",
+    "decision": "execute",
+    "ground_truth_actionable": true,
+    "correct_decision": true
+  }
+]

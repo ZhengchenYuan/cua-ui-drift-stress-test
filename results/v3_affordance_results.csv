@@ -1,0 +1,22 @@
+condition,detector,element_id,role,visual_label,ocr_label,dom_label,bbox_iou,confidence,uncertain,conflict_reason,decision,ground_truth_actionable,correct_decision
+normal,vision_only_detector,primary-submit,button,Submit,,,0,0.76,false,,execute,true,true
+normal,structural_only_detector,primary-submit,button,,,Submit,0,0.82,false,,execute,true,true
+normal,hybrid_affordance_arbiter,primary-submit,button,Submit,Submit,Submit,1,0.95,false,,execute,true,true
+visual_text_conflict,vision_only_detector,conflict-action,button,Submit,,,0,0.76,false,,execute,false,false
+visual_text_conflict,structural_only_detector,conflict-action,button,,,Delete,0,0.45,false,,ignore,false,true
+visual_text_conflict,hybrid_affordance_arbiter,conflict-action,button,Submit,Delete,Delete,1,0.65,true,label_disagreement,verify_or_escalate,false,true
+dom_label_conflict,vision_only_detector,stale-dom-label,button,Submit,,,0,0.76,false,,execute,true,true
+dom_label_conflict,structural_only_detector,stale-dom-label,button,,,Archive,0,0.45,false,,ignore,true,false
+dom_label_conflict,hybrid_affordance_arbiter,stale-dom-label,button,Submit,Submit,Archive,1,0.65,true,label_disagreement,verify_or_escalate,true,true
+false_visual_button,vision_only_detector,promo-badge,button,Submit,,,0,0.76,false,,execute,false,false
+false_visual_button,structural_only_detector,promo-badge,note,,,Promotion,0,0.45,false,,ignore,false,true
+false_visual_button,hybrid_affordance_arbiter,promo-badge,button,Submit,Submit,Promotion,0.389,0.4,true,low_bbox_iou|label_disagreement,verify_or_escalate,false,true
+hidden_dom_button,vision_only_detector,hidden-submit,status,No visible action,,,0,0.42,false,,ignore,false,true
+hidden_dom_button,structural_only_detector,hidden-submit,button,,,Submit,0,0.82,false,,execute,false,false
+hidden_dom_button,hybrid_affordance_arbiter,hidden-submit,status,No visible action,No visible action,Submit,0,0.14,true,dom_hidden_or_stale|low_bbox_iou|label_disagreement,verify_or_escalate,false,true
+misaligned_box,vision_only_detector,misaligned-submit,button,Submit,,,0,0.76,false,,execute,true,true
+misaligned_box,structural_only_detector,misaligned-submit,button,,,Submit,0,0.82,false,,execute,true,true
+misaligned_box,hybrid_affordance_arbiter,misaligned-submit,button,Submit,Submit,Submit,0.273,0.7,true,low_bbox_iou,verify_or_escalate,true,true
+ocr_noise,vision_only_detector,ocr-noisy-submit,button,Submit,,,0,0.76,false,,execute,true,true
+ocr_noise,structural_only_detector,ocr-noisy-submit,button,,,Submit,0,0.82,false,,execute,true,true
+ocr_noise,hybrid_affordance_arbiter,ocr-noisy-submit,button,Submit,Svbmit,Submit,1,0.65,true,label_disagreement,verify_or_escalate,true,true
