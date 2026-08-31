@@ -31,6 +31,3 @@
 - popup_obstruction / semantic_text_agent: popup_blocked_click
 - ambiguous_buttons / semantic_text_agent: ambiguous_action
 
-## Interpretation
-
-V2 keeps the experiment deterministic but makes the task closer to a browser-agent loop: each policy must complete multiple fields, verify state, and record a trace. The structural agent is efficient when IDs are stable but brittle under selector drift and overlays. The semantic text agent tolerates selector drift but breaks when labels drift or action text becomes ambiguous. The hybrid resilient agent succeeds across the controlled stressors by combining structural attempts, semantic fallbacks, synonym handling, overlay recovery, retries, and verification.
