@@ -19,6 +19,3 @@
 - label_drift: 2/3 (66.7%)
 - popup_obstruction: 1/3 (33.3%)
 
-## Interpretation
-
-The run shows how brittle single-representation strategies can be under targeted UI drift. Structural access handles layout and label changes when the DOM id remains stable, but fails when the selector changes or a modal blocks the click. Text access handles selector drift, but depends on the expected visible label and still lacks obstruction recovery. The hybrid fallback strategy combines these signals and recovers across all controlled conditions in this proof-of-concept.
